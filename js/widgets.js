@@ -1,7 +1,7 @@
 // Katalogdaki her tür için elle yazılmış bileşen. Metinler yalnızca textContent ile basılır.
 import { dayKey, daysUntilMonthDay, streak, lastDays, isRealStamp } from './dates.js';
 import { MOOD_LABELS } from './schema.js';
-
+import { apiUrl } from './config.js';
 export function h(tag, props = {}, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
@@ -177,7 +177,7 @@ async function getJSON(url) {
   return data;
 }
 async function getNews() {
-  const d = await getJSON('api/news');
+    const d = await getJSON(apiUrl('api/news'));
   if (!Array.isArray(d.items) || !d.items.length) throw new Error('boş');
   return { source: String(d.source), items: d.items.filter((n) => /^https?:\/\//.test(n.url)).slice(0, 6) };
 }
