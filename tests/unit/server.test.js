@@ -35,6 +35,12 @@ test('ilk model bozuk cevap verirse yedek model denenir', async () => {
   await callGemini(input, { key: 'k', fetchImpl: async (u) => { models.push(u.match(/models\/([^:]+)/)[1]); return models.length === 1 ? reply(503, {}) : reply(200, good); } });
   assert.deepEqual(models, ['gemini-3.5-flash-lite', 'gemini-3.5-flash']);
 });
+test('model süreyi atlarsa kullanıcının cümlesinden hesaplanır', async () => {
+  const boxes = [{ id: 't', type: 'screentime', title: 'Telefon', limit: 120 }];
+  const raw = { candidates: [{ content: { parts: [{ text: '{"action":"log","targetId":"t","message":"ok"}' }] } }] };
+  const d = await callGemini({ text: 'Bugün telefonu 3 saat kullandım', now: input.now, boxes }, { key: 'k', fetchImpl: async () => reply(200, raw) });
+  assert.equal(d.minutes, 180);
+});
 test('hata kodları ayrılır', async () => {
   const code = async (impl) => callGemini(input, { key: 'k', fetchImpl: impl }).then(() => null, (e) => e.code);
   assert.equal(await code(async () => reply(429, {})), 'quota');
