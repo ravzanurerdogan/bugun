@@ -1,6 +1,7 @@
 // Hem tarayıcı (kullanıcının kendi anahtarı) hem sunucu (Vercel) aynı çağrıyı kullanır.
 import { CATALOG, DECISION_JSON_SCHEMA, MOODS, TONES, validateDecision } from './schema.js';
 import { SYSTEM_PROMPT, buildUserMessage } from './prompt.js';
+import { findMinutes } from './localEngine.js';
 
 // Hızlı model önce denenir; yanıt veremezse ikincisine geçilir.
 export const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
@@ -27,7 +28,11 @@ istek: Telefonu günde 2 saate düşürmek istiyorum
 istek: Haftalık ciro: Pzt 1200, Sal 950
 {"action":"create","message":"Grafiğini çizdim.","widget":{"type":"chart","title":"Haftalık ciro","kind":"bar","points":[{"label":"Pzt","value":1200},{"label":"Sal","value":950}]}}
 istek: Bugün kötü hissediyorum
-{"action":"checkin","message":"Söylediğin için sağ ol.","mood":"kotu"}`;
+{"action":"checkin","message":"Söylediğin için sağ ol.","mood":"kotu"}
+istek: Bugün telefona 2 buçuk saat baktım (kutularda id'si t1 olan bir screentime var; saat dakikaya çevrilir)
+{"action":"log","targetId":"t1","message":"Bugüne yazdım.","minutes":150}
+istek: Bugün yürüyüş yaptım (kutularda id'si h1 olan bir yürüyüş alışkanlığı var)
+{"action":"log","targetId":"h1","message":"Bugün için işaretledim."}`;
 
 const SCHEMA = structuredClone(DECISION_JSON_SCHEMA);
 SCHEMA.properties.widget.required = ['type', 'title'];
@@ -118,6 +123,8 @@ async function ask(input, { key, model, signal, fetchImpl }) {
     const data = await res.json();
     text = data.candidates[0].content.parts.filter((p) => !p.thought).map((p) => p.text ?? '').join('');
     const decision = tidy(parseJson(text));
+    // Model süreyi yazmayı atlarsa kullanıcının kendi cümlesinden hesaplanır.
+    if (decision?.action === 'log' && decision.minutes === undefined) decision.minutes = findMinutes(input.text.toLocaleLowerCase('tr')) ?? undefined;
     validateDecision(decision, input.boxes ?? []);
     return decision;
   } catch (e) {
