@@ -3,7 +3,7 @@
 **Boş başlar, sen yazdıkça senin sayfan olur.** Ne görmek istediğini kendi cümlenle yazarsın, yapay zekâ bir kutu önerir, "Saklayayım mı?" diye sorar. Evet dersen kutu sayfana sabitlenir.
 
 - **Canlı site:** https://ravzanurerdogan.github.io/bugun/ (aynısı: https://bugun-ctsm.vercel.app)
-- **Demo videosu:** _LINK_EKLE_
+- **Demo videosu:** https://youtu.be/86T5-s78kkY
 
 | Boş tuval | Dolu tuval |
 |---|---|
