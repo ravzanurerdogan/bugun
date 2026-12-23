@@ -19,7 +19,7 @@ export const engineName = async (key) => (key ? 'kendi' : (await checkServer()) 
 async function callServer(input) {
   let r;
   try {
-    r = await fetch('api/intent', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(input), signal: AbortSignal.timeout(TIMEOUT) });
+        r = await fetch(apiUrl('api/intent'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(input), signal: AbortSignal.timeout(TIMEOUT) });
   } catch (e) { throw new EngineError(e.name === 'TimeoutError' ? 'timeout' : 'network'); }
   let body;
   try { body = await r.json(); } catch { throw new EngineError('format'); }
