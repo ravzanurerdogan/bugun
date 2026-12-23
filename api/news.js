@@ -24,6 +24,7 @@ export function parseFeed(xml, limit = 6) {
 }
 
 export default async function handler(req, res) {
+    res.setHeader('access-control-allow-origin', '*');
   for (const f of FEEDS) {
     try {
       const r = await fetch(f.url, { signal: AbortSignal.timeout(6000) });
