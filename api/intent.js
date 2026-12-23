@@ -51,6 +51,6 @@ export default async function handler(req, res) {
   } catch (e) {
     const code = e.code ?? 'format';
     console.error('intent', code, e.message);
-    return res.status({ timeout: 504, quota: 429 }[code] ?? 502).json({ error: code });
+    return res.status({ timeout: 504, quota: 429 }[code] ?? 502).json({ error: code, detail: String(e.message).slice(0, 400) });
   }
 }
