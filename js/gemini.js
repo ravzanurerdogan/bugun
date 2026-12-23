@@ -5,6 +5,7 @@ import { SYSTEM_PROMPT, buildUserMessage } from './prompt.js';
 // Hızlı model önce denenir; yanıt veremezse ikincisine geçilir.
 export const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const BACKUP_MODEL = 'gemini-3.5-flash';
+const FIRST_TRY_MS = 7000;
 
 export class EngineError extends Error {
   constructor(code, detail = '') { super(detail || code); this.code = code; }
@@ -125,12 +126,13 @@ async function ask(input, { key, model, signal, fetchImpl }) {
   }
 }
 
-/** Doğrulanmış karar döndürür. İlk model cevap veremez ya da bozuk cevap verirse yedek model denenir. */
+/** Doğrulanmış karar döndürür. İlk model gecikir, cevap veremez ya da bozuk cevap verirse yedek model denenir. */
 export async function callGemini(input, { key, model = DEFAULT_MODEL, signal, fetchImpl = fetch }) {
+  const quick = AbortSignal.timeout(FIRST_TRY_MS);
   try {
-    return await ask(input, { key, model, signal, fetchImpl });
+    return await ask(input, { key, model, signal: signal ? AbortSignal.any([signal, quick]) : quick, fetchImpl });
   } catch (e) {
-    if (['key', 'timeout', 'network'].includes(e.code) || model === BACKUP_MODEL) throw e;
+    if (['key', 'network'].includes(e.code) || signal?.aborted || model === BACKUP_MODEL) throw e;
     return ask(input, { key, model: BACKUP_MODEL, signal, fetchImpl });
   }
 }
