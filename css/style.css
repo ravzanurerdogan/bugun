@@ -1,0 +1,106 @@
+/* Görünüm: her gün koparılan duvar takvimi yaprağı. Lacivert baskı, kırmızı gün. */
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(../fonts/barlow-latin-ext-400-normal.woff2); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20CF; }
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(../fonts/barlow-latin-400-normal.woff2); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(../fonts/barlow-latin-ext-600-normal.woff2); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20CF; }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(../fonts/barlow-latin-600-normal.woff2); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(../fonts/barlow-condensed-latin-ext-700-normal.woff2); unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(../fonts/barlow-condensed-latin-700-normal.woff2); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+
+:root { --ink: #1b2a49; --red: #c81d2b; --leaf: #fff; --desk: #dfe6ee; --rule: #b9c5d6; --dim: #55637d; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 400 16px/1.45 Barlow, sans-serif; }
+h1, h2, p, ul, ol { margin: 0; padding: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: var(--ink); color: #fff; border: 1.5px solid var(--ink); padding: 9px 18px; font-weight: 600; border-radius: 2px; }
+button:hover { background: #2b3f69; }
+button.second { background: transparent; color: var(--ink); }
+button.second:hover { background: #eef2f7; }
+button:disabled { opacity: .55; cursor: default; }
+button.plain { background: none; border: 0; color: inherit; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; font-weight: 400; }
+button.small { padding: 4px 12px; font-size: 15px; background: transparent; color: var(--ink); }
+button.small:hover { background: #eef2f7; }
+button.small.on { background: var(--ink); color: #fff; }
+button.mini { background: none; border: 0; padding: 0; width: 28px; height: 28px; color: inherit; font-size: 18px; line-height: 1; flex: none; display: grid; place-items: center; }
+button.mini:hover { background: rgb(27 42 73 / .1); }
+.mini svg { width: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+input:not([type=checkbox]) { background: #fff; border: 1.5px solid var(--ink); border-radius: 2px; padding: 9px 12px; width: 100%; min-width: 0; }
+input::placeholder { color: var(--dim); }
+:focus-visible { outline: 3px solid #2f74d0; outline-offset: 2px; }
+.dim { color: var(--dim); font-size: 14.5px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* Giriş */
+#login { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
+#login-form { background: var(--leaf); border-top: 58px solid var(--red); padding: 28px 32px 30px; width: min(400px, 100%); display: grid; gap: 8px; }
+#login h1 { font: 700 76px/.9 "Barlow Condensed", sans-serif; margin-bottom: 6px; }
+#login label { font-weight: 600; margin-top: 8px; }
+#login button { margin: 6px 0; }
+#login-error { color: var(--red); font-weight: 600; }
+
+/* Yaprak */
+#app { min-height: 100dvh; display: flex; flex-direction: column; max-width: 1320px; margin: 0 auto; background: var(--leaf); }
+#top { display: flex; align-items: center; gap: 20px; background: var(--red); color: #fff; padding: 10px 26px 12px; }
+#day { font: 700 104px/.86 "Barlow Condensed", sans-serif; letter-spacing: -.02em; padding-top: 6px; }
+#date { flex: 1; min-width: 0; }
+#top h1 { font: 700 32px/1.05 "Barlow Condensed", sans-serif; display: flex; gap: 0 12px; flex-wrap: wrap; }
+#summary { margin-top: 5px; max-width: 75ch; }
+#top nav { display: flex; gap: 16px; align-items: center; align-self: flex-start; }
+#top :focus-visible { outline-color: #fff; }
+#who { font-weight: 600; max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#canvas { flex: 1; margin: 14px 18px; min-height: 340px; }
+
+/* Kutular */
+.box { background: #fff; border: 1.5px solid var(--ink); display: flex; flex-direction: column; overflow: hidden !important; }
+.box-head { display: flex; align-items: center; gap: 2px; padding: 5px 6px 5px 12px; border-bottom: 1.5px solid var(--ink); cursor: grab; }
+.box-head:active { cursor: grabbing; }
+.box-head h2 { font: 600 16px/1.3 Barlow, sans-serif; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.box-body { padding: 9px 12px; overflow: auto; flex: 1; min-height: 0; }
+.box-body > div { display: flex; flex-direction: column; gap: 7px; }
+.box-body > .fill { height: 100%; }
+.tone-mavi { background: #dbe8f8; } .tone-sari { background: #fdedb0; } .tone-pembe { background: #fadbe1; } .tone-yesil { background: #d7eedd; }
+.today { background: var(--red); color: #fff; border-color: var(--red); } .today .box-head { border-color: #fff; } .today .dim { color: #fff; }
+.selected { outline: 3px solid #2f74d0; outline-offset: -1px; }
+.pending { border-style: dashed; border-width: 2.5px; }
+.pending .box-head { border-bottom-style: dashed; }
+.big { font: 700 46px/1 "Barlow Condensed", sans-serif; display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.big small { font: 400 17px Barlow, sans-serif; margin-right: 7px; }
+.prose { white-space: pre-wrap; overflow-wrap: anywhere; }
+.bar { height: 9px; border: 1.5px solid var(--ink); } .bar i { display: block; height: 100%; background: var(--red); }
+.box ul, .box ol { list-style: none; }
+.todo li { display: flex; align-items: center; } .todo label { flex: 1; display: flex; gap: 9px; align-items: baseline; padding: 3px 0; cursor: pointer; overflow-wrap: anywhere; }
+.todo input { accent-color: var(--ink); width: 17px; height: 17px; flex: none; translate: 0 3px; }
+.todo :checked + span { text-decoration: line-through; color: var(--dim); }
+.inline { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; } .inline input:not([type=checkbox]) { padding: 4px 9px; border-color: var(--rule); flex: 1 1 100px; } .inline p { flex: 1 0 100%; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; max-width: 340px; }
+.week li { border: 1.5px solid var(--rule); text-align: center; font-size: 13.5px; padding: 3px 0; } .week .on { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+.news li { padding: 5px 0; border-bottom: 1px solid var(--rule); } .box a { color: inherit; text-underline-offset: 3px; overflow-wrap: anywhere; } .news a { text-decoration: none; } .news a:hover { text-decoration: underline; }
+.chart { flex: 1; min-height: 0; width: 100%; } .chart text { font: 400 11px Barlow, sans-serif; fill: var(--dim); } .chart .val { fill: var(--ink); font-weight: 600; }
+.chart .mark { fill: var(--ink); } .chart .over { fill: var(--red); } .chart .line { fill: none; stroke: var(--ink); stroke-width: 2; } .chart .limit { stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 5 4; }
+
+/* Zarf: kapalıyken kapak çizgileri, doğru günde açılır */
+.t-letter .box-body:has(.sealed) { background: linear-gradient(to bottom right, transparent calc(50% - 1px), var(--rule) 50%, transparent calc(50% + 1px)) 0 0 / 50% 78% no-repeat, linear-gradient(to bottom left, transparent calc(50% - 1px), var(--rule) 50%, transparent calc(50% + 1px)) 100% 0 / 50% 78% no-repeat; display: grid; place-items: center; }
+.sealed { text-align: center; align-items: center; } .sealed p { background: inherit; } .sealed button { background: #fff; }
+.t-letter.tone-beyaz .sealed p { background: #fff; padding: 0 8px; }
+.letter-open { animation: unfold .5s ease-out; transform-origin: top; }
+@keyframes unfold { from { transform: scaleY(.2); opacity: 0; } }
+
+/* Yazma alanı */
+#composer { position: sticky; bottom: 0; z-index: 200; background: #fff; border-top: 1.5px solid var(--ink); padding: 12px 26px 16px; display: grid; gap: 10px; }
+#say:empty { display: none; } #say { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } #say span:empty { display: none; } #say.warn { border-left: 5px solid var(--red); padding-left: 11px; } #say.wait { color: var(--dim); }
+#ask { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; background: #fdedb0; padding: 10px 14px; } #ask > div { display: flex; gap: 8px; } #ask .second:hover { background: #fff; }
+#starters { display: flex; gap: 8px; flex-wrap: wrap; } #starters button { background: #fff; color: var(--ink); border-color: var(--rule); font-weight: 400; padding: 6px 13px; } #starters button:hover { border-color: var(--ink); }
+#chip { display: flex; align-items: center; gap: 6px; justify-self: start; background: #dbe8f8; padding: 2px 4px 2px 12px; }
+#intent-form { display: flex; gap: 8px; } #intent { font-size: 18px; padding: 11px 14px; } #mic { background: #fff; color: var(--ink); } #mic.on { background: var(--red); border-color: var(--red); color: #fff; }
+
+dialog { border: 1.5px solid var(--ink); padding: 24px 26px; width: min(480px, calc(100vw - 32px)); color: inherit; } dialog::backdrop { background: rgb(27 42 73 / .5); }
+dialog form { display: grid; gap: 11px; } dialog h2 { font: 700 30px/1 "Barlow Condensed", sans-serif; } dialog label { font-weight: 600; }
+
+.grid-stack > .grid-stack-placeholder > .placeholder-content { background: #eef2f7; border: 1.5px dashed var(--rule); }
+.grid-stack-item > .ui-resizable-se { width: 18px; height: 18px; right: 8px; bottom: 8px; background: linear-gradient(135deg, transparent 50%, var(--ink) 50%); clip-path: polygon(100% 0, 100% 100%, 0 100%); transform: none; }
+
+@media (max-width: 760px) {
+  #top { padding: 8px 14px 10px; gap: 12px; flex-wrap: wrap; } #day { font-size: 70px; } #top h1 { font-size: 24px; } #top nav { order: -1; width: 100%; justify-content: flex-end; } #summary { font-size: 15px; }
+  #canvas { margin: 8px; } #composer { padding: 10px 12px 12px; } #intent { font-size: 16px; } #send, #mic { padding: 9px 13px; }
+}
+@media (prefers-reduced-motion: reduce) { *, .grid-stack-animate .grid-stack-item { animation: none !important; transition: none !important; } }

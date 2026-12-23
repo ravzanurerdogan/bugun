@@ -1,0 +1,20 @@
+{
+  "name": "bugun",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Niyetle büyüyen AI-native tuval",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/unit/*.test.js",
+    "test:e2e": "playwright test",
+    "golden:live": "node scripts/golden-live.mjs",
+    "demo": "node scripts/demo.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "gridstack": "^14.1.1"
+  }
+}

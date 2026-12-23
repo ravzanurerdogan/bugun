@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://geocoding-api.open-meteo.com https://api.open-meteo.com; base-uri 'none'; form-action 'self'">
+<title>Bugün</title>
+<meta name="description" content="Boş başlar, sen yazdıkça senin sayfan olur.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="vendor/gridstack.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="login" hidden>
+  <form id="login-form" autocomplete="on">
+    <h1>Bugün</h1>
+    <p>Boş bir sayfayla başlarsın. Ne görmek istediğini yazdıkça sayfa sana göre şekillenir.</p>
+    <label for="name">Adın</label>
+    <input id="name" autocomplete="username" maxlength="30" required>
+    <label for="pin">PIN (4-8 rakam)</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" required>
+    <p id="login-error" role="alert"></p>
+    <button>Sayfamı aç</button>
+    <p class="dim">İlk kez geliyorsan bu ad ve PIN ile yeni bir sayfa açılır. Kayıtlar yalnızca bu tarayıcıda durur.</p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header id="top">
+    <div id="day" aria-hidden="true"></div>
+    <div id="date"><h1><span id="weekday"></span><span id="month"></span></h1><p id="summary"></p></div>
+    <nav><span id="who"></span><button id="settings-open" class="plain">Ayarlar</button><button id="logout" class="plain">Çıkış</button></nav>
+  </header>
+  <main id="canvas" class="grid-stack" aria-label="Tuval"></main>
+  <footer id="composer">
+    <div id="say" role="status" aria-live="polite"></div>
+    <div id="ask" hidden><p><span id="ask-message"></span> <strong id="ask-question"></strong></p><div><button id="yes">Evet, sakla</button><button id="no" class="second">Hayır</button></div></div>
+    <div id="starters" hidden><button>Final sınavıma geri sayım koy</button><button>Bugünkü yapılacaklarım</button><button>Her gün 20 sayfa kitap okumak istiyorum</button></div>
+    <div id="chip" hidden><span id="chip-text"></span><button id="chip-close" class="mini" aria-label="Düzenlemeyi bırak">×</button></div>
+    <form id="intent-form">
+      <input id="intent" autocomplete="off" maxlength="1500" aria-label="Ne istediğini yaz" placeholder="Bugün neyi görmek istersin?">
+      <button id="mic" type="button" hidden aria-pressed="false">Söyle</button>
+      <button id="send">Yaz</button>
+    </form>
+  </footer>
+</div>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form id="settings-form" method="dialog">
+    <h2 id="settings-title">Ayarlar</h2>
+    <p>Kutuları hazırlayan: <strong id="engine">…</strong></p>
+    <label for="key">Kendi Gemini anahtarın (isteğe bağlı)</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false">
+    <p class="dim">Anahtar yalnızca bu tarayıcıda durur ve doğrudan Google'a gönderilir. Yazdıkların ve kutuların Gemini'ye iletilir; kapalı mektuplarının metni iletilmez.</p>
+    <div class="row"><button>Kaydet</button><button type="button" id="settings-close" class="second">Kapat</button></div>
+  </form>
+</dialog>
+<noscript>Bu sayfa JavaScript gerektirir.</noscript>
+<script src="vendor/gridstack-all.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

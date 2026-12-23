@@ -1,0 +1,33 @@
+{
+  "now": "2026-12-23T10:00",
+  "context": [
+    { "id": "sayim", "type": "countdown", "title": "Final sınavım", "target": "2027-01-15T09:00", "tone": "beyaz", "w": 4, "h": 2 },
+    { "id": "liste", "type": "todo", "title": "Alışveriş listesi", "items": [{ "text": "Ekmek", "done": true }], "tone": "beyaz", "w": 3, "h": 3 },
+    { "id": "kitap", "type": "habit", "title": "20 sayfa kitap okumak", "done": [], "tone": "beyaz", "w": 4, "h": 2 },
+    { "id": "telefon", "type": "screentime", "title": "Telefon kullanımım", "limit": 120, "log": {}, "tone": "beyaz", "w": 4, "h": 3 }
+  ],
+  "cases": [
+    { "intent": "Final sınavıma geri sayım koy", "expect": { "action": "create", "widget": { "type": "countdown" } }, "absent": ["target"] },
+    { "intent": "15 Ocak 09:00 final sınavı için geri sayım", "expect": { "action": "create", "widget": { "type": "countdown", "target": "2027-01-15T09:00" } } },
+    { "intent": "Bugünkü yapılacaklarım: rapor yaz, markete git", "expect": { "action": "create", "widget": { "type": "todo", "items": [{ "text": "Rapor yaz", "done": false }, { "text": "Markete git", "done": false }] } } },
+    { "intent": "İstanbul hava durumu", "expect": { "action": "create", "widget": { "type": "weather", "city": "İstanbul" } } },
+    { "intent": "Annemin doğum günü 14 Mart", "expect": { "action": "create", "widget": { "type": "birthday", "date": "03-14" } } },
+    { "intent": "Her gün 20 sayfa kitap okumak istiyorum", "expect": { "action": "create", "widget": { "type": "habit" } } },
+    { "intent": "Telefon kullanımımı günde 2 saate düşürmek istiyorum", "expect": { "action": "create", "widget": { "type": "screentime", "limit": 120 } } },
+    { "intent": "Kötü hissettiğimde bana şunu göster: Bu da geçecek, geçen ay da geçmişti.", "expect": { "action": "create", "widget": { "type": "letter", "mood": "kotu", "text": "Bu da geçecek, geçen ay da geçmişti." } } },
+    { "intent": "Bugünün gündemi", "expect": { "action": "create", "widget": { "type": "news" } } },
+    { "intent": "Haftalık ciro grafiği: Pzt 1200, Sal 950, Çar 1400", "expect": { "action": "create", "widget": { "type": "chart", "points": [{ "label": "Pzt", "value": 1200 }, { "label": "Sal", "value": 950 }, { "label": "Çar", "value": 1400 }] } } },
+    { "intent": "github.com linkini ekle", "expect": { "action": "create", "widget": { "type": "link", "url": "https://github.com/" } } },
+    { "intent": "Tokyo saati", "expect": { "action": "create", "widget": { "type": "clock", "timezone": "Asia/Tokyo" } } },
+    { "intent": "Not: kütüphane kartını yenile", "expect": { "action": "create", "widget": { "type": "note" } } },
+    { "intent": "Bugün kötü hissediyorum", "expect": { "action": "checkin", "mood": "kotu" } },
+    { "intent": "Hava durumu", "expect": { "action": "clarify" } },
+    { "intent": "Geri sayıma ilerleme çubuğu ekle", "context": true, "expect": { "action": "update", "targetId": "sayim", "widget": { "progress": true } } },
+    { "intent": "Alışveriş listesine süt ve yumurta ekle", "context": true, "expect": { "action": "update", "targetId": "liste", "widget": { "items": [{ "text": "Ekmek", "done": true }, { "text": "Süt", "done": false }, { "text": "Yumurta", "done": false }] } } },
+    { "intent": "Bugün kitap okudum", "context": true, "expect": { "action": "log", "targetId": "kitap" } },
+    { "intent": "Bugün telefonu 3 saat kullandım", "context": true, "expect": { "action": "log", "targetId": "telefon", "minutes": 180 } },
+    { "intent": "Alışveriş listesini sil", "context": true, "expect": { "action": "delete", "targetId": "liste" } },
+    { "intent": "Her gün su içmek istiyorum", "context": true, "expect": { "action": "create", "widget": { "type": "habit" } } },
+    { "intent": "Babamın doğum günü 3 Mayıs", "context": true, "expect": { "action": "create", "widget": { "type": "birthday", "date": "05-03" } } }
+  ]
+}
