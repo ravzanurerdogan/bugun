@@ -2,6 +2,7 @@
 import { callGemini, EngineError } from './gemini.js';
 import { validateDecision, SchemaError } from './schema.js';
 import { decideLocally } from './localEngine.js';
+import { apiUrl } from './config.js';
 
 const TIMEOUT = 25_000;
 let serverReady = null;
