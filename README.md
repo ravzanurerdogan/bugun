@@ -2,7 +2,7 @@
 
 **Boş başlar, sen yazdıkça senin sayfan olur.** Ne görmek istediğini kendi cümlenle yazarsın, yapay zekâ bir kutu önerir, "Saklayayım mı?" diye sorar. Evet dersen kutu sayfana sabitlenir.
 
-- **Canlı site:** https://ravzanurerdogan.github.io/Bugun/ (aynısı: https://bugun-ctsm.vercel.app)
+- **Canlı site:** https://ravzanurerdogan.github.io/bugun/ (aynısı: https://bugun-ctsm.vercel.app)
 - **Demo videosu:** _LINK_EKLE_
 
 | Boş tuval | Dolu tuval |
@@ -38,12 +38,12 @@ flowchart LR
   H -->|Hayır| J[Kaybolur]
 ```
 
-**Karar ver, kod üretme.** Model HTML ya da JavaScript yazmaz. `js/schema.js` içindeki 12 türlük katalogdan seçim yapar ve alanları doldurur; kutuyu `js/widgets.js` içindeki elle yazılmış bileşenler çizer. Bilinmeyen alan, geçersiz tarih ya da `javascript:` bağlantısı içeren çıktı reddedilir.
+**Karar ver, kod üretme.** Model HTML ya da JavaScript yazmaz. `js/schema.js` içindeki 12 türlük katalogdan seçim yapar ve alanları doldurur; kutuyu `js/widgets.js` içindeki elle yazılmış bileşenler çizer. Önce küçük biçim farkları toparlanır, sonra şema denetlenir; bilinmeyen tür, geçersiz tarih ya da `javascript:` bağlantısı içeren çıktı reddedilir.
 
 | Dosya | Görevi |
 |---|---|
 | `js/schema.js` | Katalog, doğrulayıcı ve modele verilen JSON şeması |
-| `js/prompt.js`, `js/gemini.js` | Sabit istek, Gemini çağrısı (`temperature: 0`, sabit `seed` ve model) |
+| `js/prompt.js`, `js/gemini.js` | Sabit istek, Gemini çağrısı (`temperature: 0`, sabit `seed` ve modeller), yanıtı toparlama |
 | `js/engine.js` | Motor seçimi, zaman aşımı, hata mesajları |
 | `js/localEngine.js` | Türkçe kurallarla çalışan yedek motor |
 | `js/widgets.js`, `js/app.js` | Bileşenler; tuval, onay ve düzenleme akışı |
@@ -63,7 +63,7 @@ flowchart LR
 | Z5 | Sürükle, köşeden boyutlandır; klavyede ok ve Shift+ok | `canvas.spec.js` |
 | Z6 | Yazarak iyileştir ya da sil, silmeyi geri al | `canvas.spec.js` |
 | Z7 | localStorage; konum, boyut ve içerik | `canvas.spec.js` |
-| Z8 | Vercel | canlı link |
+| Z8 | GitHub Pages ve Vercel | canlı link |
 | Z9 | Zaman aşımı, kota, bozuk çıktı, kopan bağlantı ve bozuk kayıt | `errors.spec.js` |
 
 ## Kurulum
@@ -77,6 +77,8 @@ npm start            # http://localhost:3000
 
 Yapay zekâyı yerelde açmak için `GEMINI_API_KEY=... npm start` kullan ya da anahtarı sitedeki **Ayarlar** bölümüne gir. Anahtar yoksa uygulama yedek kurallarla çalışır ve bunu Ayarlar'da söyler.
 
+**GitHub Pages:** **Settings > Pages** altında `main` dalını ve `/ (root)` klasörünü seç. Pages sunucu kodu çalıştıramadığı için bu kopya yapay zekâ ve haber isteklerini Vercel'deki fonksiyonlara gönderir (`js/config.js`). Vercel'e ulaşılamayan ağlarda sayfa yedek kurallarla ya da Ayarlar'a girilen anahtarla çalışmayı sürdürür.
+
 **Vercel:** Repoyu içe aktar (Framework: Other), **Settings > Environment Variables** altında `GEMINI_API_KEY` ekle, yeniden yayınla. Anahtar repoda ve tarayıcıya giden kodda yer almaz.
 
 ## Testler
@@ -88,17 +90,19 @@ npm run test:e2e                     # uçtan uca ve ekran görüntüsü
 GEMINI_API_KEY=... npm run golden:live   # golden set, gerçek modelle
 ```
 
-| Test | Sonuç (23 Aralık 2026) |
+| Test | Sonuç |
 |---|---|
-| Birim testleri (22 golden niyet dahil, yedek motorla) | 38/38 |
+| Birim testleri (22 golden niyet dahil, yedek motorla) | 41/41 |
 | Uçtan uca ve ekran görüntüsü (Playwright) | 20/20 |
-| Golden set, gerçek Gemini ile | _henüz çalıştırılmadı_ |
+| Golden set, gerçek Gemini ile | 21/22 |
+
+Gerçek Gemini denemesi 24 Aralık 2026'da canlı sitedeki `api/intent` üzerinden yapıldı. Kalan tek istek ("Bugün telefonu 3 saat kullandım") zaman aşımına uğradı; bunun üzerine ilk model 7 saniyede yanıt vermezse yedek modele geçme kuralı eklendi. Yanıtların ortancası yaklaşık 2 saniyeydi. 22 niyetin 5'i modele verilen örneklerle aynı ya da çok benzer olduğu için sonuç, hiç görülmemiş cümlelerdeki başarıyı biraz yüksek gösterebilir.
 
 Uçtan uca testlerde yapay zekâ, hava ve haber yanıtları sahtedir; böylece sonuç ağa bağlı kalmaz. Ekran görüntüsü testi Linux'ta üretilen görüntülerle karşılaştırır.
 
 ## Maliyet
 
-Bir istek yaklaşık 1.800 girdi ve 150 çıktı token'ı tutar (karakter sayısından tahmin). `gemini-3.5-flash` ücretsiz katmanda 0 TL'dir; ücretli katmanda milyon token başına 1,50 / 9,00 dolardan sorgu başına **yaklaşık 0,004 dolar** eder. Modelin düşünme token'ları bu tahminin dışındadır.
+Site `gemini-3.5-flash-lite` modelini kullanır, gerekirse `gemini-3.5-flash` modeline geçer; ikisi de canlı sitede denendi. Bir istek yaklaşık 2.200 girdi ve 150 çıktı token'ı tutar (karakter sayısından tahmin). Ücretli katmanda, pahalı olan yedek modelin milyon token başına 1,50 / 9,00 dolarlık fiyatıyla bile sorgu başına **yaklaşık 0,005 dolar** eder. Modelin düşünme token'ları bu tahminin dışındadır.
 
 ## Sınırlar
 
