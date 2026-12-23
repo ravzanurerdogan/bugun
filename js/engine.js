@@ -9,7 +9,7 @@ let serverReady = null;
 async function checkServer() {
   if (serverReady !== null) return serverReady;
   try {
-    const r = await fetch('api/intent', { signal: AbortSignal.timeout(6000) });
+        const r = await fetch(apiUrl('api/intent'), { signal: AbortSignal.timeout(6000) });
     serverReady = r.ok && (await r.json()).ready === true;
   } catch { serverReady = false; }
   return serverReady;
