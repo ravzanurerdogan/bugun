@@ -45,7 +45,7 @@ export function findDate(s, now) {
   return null;
 }
 
-function findMinutes(s) {
+export function findMinutes(s) {
   const h = /(\d+(?:[.,]\d+)?)\s*(?:saat|sa(?!\p{L}))/u.exec(s);
   const m = /(\d+)\s*(?:dakika|dk)/.exec(s);
   if (!h && !m) return /yarım\s*saat/.test(s) ? 30 : null;
