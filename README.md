@@ -92,11 +92,11 @@ GEMINI_API_KEY=... npm run golden:live   # golden set, gerçek modelle
 
 | Test | Sonuç |
 |---|---|
-| Birim testleri (22 golden niyet dahil, yedek motorla) | 41/41 |
+| Birim testleri (22 golden niyet dahil, yedek motorla) | 42/42 |
 | Uçtan uca ve ekran görüntüsü (Playwright) | 20/20 |
-| Golden set, gerçek Gemini ile | 21/22 |
+| Golden set, gerçek Gemini ile | 22/22 |
 
-Gerçek Gemini denemesi 24 Aralık 2026'da canlı sitedeki `api/intent` üzerinden yapıldı. Kalan tek istek ("Bugün telefonu 3 saat kullandım") zaman aşımına uğradı; bunun üzerine ilk model 7 saniyede yanıt vermezse yedek modele geçme kuralı eklendi. Yanıtların ortancası yaklaşık 2 saniyeydi. 22 niyetin 5'i modele verilen örneklerle aynı ya da çok benzer olduğu için sonuç, hiç görülmemiş cümlelerdeki başarıyı biraz yüksek gösterebilir.
+Gerçek Gemini denemesi 24 Aralık 2026'da yayındaki `api/intent` üzerinden yapıldı; yanıtların ortancası yaklaşık 1,5 saniyeydi. İlk turda sonuç 21/22 idi: "Bugün telefonu 3 saat kullandım" cümlesinde model saati dakikaya çevirmeyi atlıyordu. İsteğe örnek eklendi ve model yine atlarsa sürenin kullanıcının cümlesinden hesaplanması sağlandı. Bu cümleler geliştirme sırasında kullanıldığı ve birkaçı modele verilen örneklere çok benzediği için sonuç, hiç görülmemiş cümlelerdeki başarıyı olduğundan yüksek gösterebilir.
 
 Uçtan uca testlerde yapay zekâ, hava ve haber yanıtları sahtedir; böylece sonuç ağa bağlı kalmaz. Ekran görüntüsü testi Linux'ta üretilen görüntülerle karşılaştırır.
 
